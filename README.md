@@ -1,16 +1,40 @@
-# React + Vite
+# Enes Talay — Kişisel Portfolyo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+C# / .NET, backend, veri ve yapay zeka odaklı çalışmalarımı sunan, React ve Vite ile geliştirilmiş Türkçe portfolyo.
 
-Currently, two official plugins are available:
+**Canlı site:** https://enes-talay-portfolio.omerfarukkync.chatgpt.site
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Yerelde çalıştırma
 
-## React Compiler
+Node.js 20.19+ veya desteklenen daha yeni bir sürüm gerekir.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Üretim derlemesi
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm run build
+npm run preview
+```
+
+Statik çıktı `dist/` klasöründedir. Vercel için framework Vite, build komutu `npm run build`, çıktı klasörü `dist` olarak kullanılabilir.
+
+## İçerik ve tasarım
+
+- `src/App.jsx`: kişisel bilgiler, projeler, etkileşimler
+- `src/App.css`: sayfa ve mobil stiller
+- `src/index.css`: tipografi ve genel stiller
+- `public/cv.pdf`: indirilebilir özgeçmiş
+- `public/hero-sculpture.png`: bu proje için üretilmiş açılış görseli
+- `index.html`: başlık, dil ve SEO açıklamaları
+
+Proje filtreleri, klavyeyle kullanılabilen ayrıntı pencereleri, mobil menü, e-posta kopyalama ve hareket azaltma desteği içerir. İletişim bağlantısı ziyaretçinin e-posta uygulamasını açar.
+
+## Tasarım referansı
+
+Dennis Snellenberg'in portfolyosundaki büyük tipografi, geniş proje sunumları ve sinematik açılıştan esinlenen özgün uyarlama: https://dennissnellenberg.com/
+
+Referansın kaynak kodu, fotoğrafları veya metinleri kopyalanmadı. Proje görselleri temsili arayüz konseptleridir; uygulama ekran görüntüsü değildir. İçerikler Enes Talay'ın CV'si ve GitHub projeleri esas alınarak hazırlanmıştır.

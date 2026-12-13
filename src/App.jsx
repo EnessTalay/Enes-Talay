@@ -1,65 +1,32 @@
-import { useState, useEffect } from 'react'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
-import Experience from './components/Experience'
-import Contact from './components/Contact'
-import ParticleBackground from './components/ParticleBackground'
+import { useEffect, useState } from 'react'
 import './App.css'
-
-function App() {
-  const [activeSection, setActiveSection] = useState('hero')
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact']
-      const scrollPos = window.scrollY + 100
-
-      for (const section of sections) {
-        const el = document.getElementById(section)
-        if (el) {
-          const { offsetTop, offsetHeight } = el
-          if (scrollPos >= offsetTop && scrollPos < offsetTop + offsetHeight) {
-            setActiveSection(section)
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  return (
-    <div className="app">
-      <ParticleBackground />
-      <Navbar activeSection={activeSection} />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <footer className="footer">
-        <div className="container">
-          <div className="footer-content">
-            <span className="footer-logo gradient-text">ET</span>
-            <p className="footer-text">
-              © 2025 Enes Talay. Tüm hakları saklıdır.
-            </p>
-            <p className="footer-made">
-              ✨ React & Vite ile yapıldı
-            </p>
-          </div>
-        </div>
-      </footer>
-    </div>
-  )
+const github = 'https://github.com/EnessTalay'
+const linkedin = 'https://www.linkedin.com/in/enes-talay/'
+const projects = [
+{title:'Mini Order App', category:'Fullstack', repo:'miniorderapp', tags:['ASP.NET Core 9','React','TypeScript','xUnit'], subtitle:'Siparişin her adımında tutarlılık.', description:'Ürün arama ve stok takibini bir araya getiren sipariş yönetimi uygulaması. Atomik transaction yapısı, bellek önbelleği ve ProblemDetails ile API hata yönetimi.', art:'order', label:'Sipariş yönetimi'},
+{title:'Hava & Duygu', category:'Yapay zeka', repo:'HavaDurumu', tags:['.NET MVC','Python','PostgreSQL'], subtitle:'Hava verilerinden yeni bir bakış.', description:'Hava durumu verileriyle duygu tahminini birleştiren uygulama. Harita üzerinden lokasyon analizi, kayıt geçmişi ve PostgreSQL ile raporlama altyapısı.', art:'weather', label:'Hava durumu ve duygu analizi'},
+{title:'AI or Human', category:'Yapay zeka', repo:'A-orHuman', tags:['C#','.NET MVC','Python','NLP'], subtitle:'Metnin arkasındaki örüntüler.', description:'Metinlerde perplexity ve burstiness gibi dilsel özellikleri inceleyerek yapay zeka ve insan yazımını ayırt etmeyi araştıran analiz sistemi.', art:'text', label:'Metin analizi'},
+{title:'Triage AI', category:'Yapay zeka', repo:'triage-ai-project', tags:['JavaScript','Yapay zeka','Sağlık'], subtitle:'Önceliklendirme üzerine bir çalışma.', description:'Acil servis ve sağlık süreçlerinde hasta önceliklendirmesini ele alan yapay zeka destekli tıbbi triyaj projesi.', art:'triage', label:'Hasta önceliklendirme'}]
+function Art({kind}) {
+return <div className={'art '+kind} aria-hidden="true">
+{kind==='order'?<div className="mock mock-order"><div className="mock-head"><b>miniorder<span>.</span></b><span>Ürünler / Siparişler</span><i>ET</i></div><div className="order-content"><div className="mock-caption">WORKSPACE / OVERVIEW</div><h4>Sipariş yönetimi.</h4><div className="order-metrics"><div><span>Ürünler</span><b>Ürün kataloğu</b></div><div><span>Siparişler</span><b>İşlem geçmişi</b></div><div><span>Altyapı</span><b>.NET Core</b></div></div><div className="mock-table"><div><span>ÜRÜN</span><span>STOK</span><span>DURUM</span></div>{['Mekanik Klavye','Kablosuz Mouse','USB-C Hub'].map(t=><div key={t}><span><i/>{t}</span><span>—</span><span className="table-pill">Katalog</span></div>)}</div></div></div>
+:kind==='weather'?<div className="mock mock-weather"><div className="mock-head"><b>atmos<span>phere.</span></b><span>HAVA & DUYGU</span></div><div className="weather-content"><div><small>VERİDEN DUYGUYA</small><h4>Gökyüzünün <br/>ötesinde.</h4><p>Hava durumu ve duygu analizi</p><div className="weather-tags"><span>.NET MVC</span><span>Python ML</span></div></div><div className="weather-sun"><div/><span>HAVA / VERİ / ANALİZ</span></div></div><div className="weather-bottom"><span>Lokasyon analizi</span><span>Harita entegrasyonu</span><span>Veri geçmişi</span></div></div>
+:kind==='text'?<div className="mock mock-text"><div className="mock-head"><b>human<span>?</span></b><span>METİN ANALİZİ</span></div><div className="nlp-content"><div className="nlp-kicker">KELİMELERİN ARASINDA</div><h4>Bir insan mı, <br/><em>bir algoritma mı?</em></h4><div className="nlp-input"><span>Metninizi buraya ekleyin...</span><div className="nlp-lines"><i/><i/><i/></div></div><div className="nlp-footer"><span>Perplexity</span><span>Burstiness</span><b>Analiz et</b></div></div></div>
+:<div className="mock mock-triage"><div className="mock-head"><b>triage<span>+</span></b><span>HASTA ÖNCELİKLENDİRME</span></div><div className="triage-content"><small>SÜREÇ ODAKLI BİR YAKLAŞIM</small><h4>Her saniyenin <br/>bir önemi var.</h4><div className="triage-board">{['Değerlendirme','Önceliklendirme','Süreç takibi'].map((x,i)=><div key={x}><span className={'triage-dot dot-'+i}/><span>{x}</span><i/></div>)}</div></div></div>}
+<small className="concept-label">Arayüz konsepti · Temsili görselleştirme</small></div>
 }
-
-export default App
+export default function App(){
+const [active,setActive]=useState(''), [menu,setMenu]=useState(false), [filter,setFilter]=useState('Tümü'), [selected,setSelected]=useState(null), [copied,setCopied]=useState(false)
+useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)setActive(entry.target.id)}},{rootMargin:'-20% 0px -60% 0px'});document.querySelectorAll('#projects,#about,#contact').forEach(el=>observer.observe(el));return()=>observer.disconnect()},[])
+useEffect(()=>{if(!selected)return;const previous=document.activeElement;const dialog=document.getElementById('project-dialog');dialog.focus();document.body.style.overflow='hidden';const key=e=>{if(e.key==='Escape')setSelected(null);if(e.key==='Tab'){const items=[...dialog.querySelectorAll('button,a[href]')];if(e.shiftKey&&(document.activeElement===items[0]||document.activeElement===dialog)){e.preventDefault();items.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus()}}};document.addEventListener('keydown',key);return()=>{document.removeEventListener('keydown',key);document.body.style.overflow='';previous?.focus()}},[selected])
+async function copy(){try{await navigator.clipboard.writeText('enesttalay@gmail.com');setCopied(true);setTimeout(()=>setCopied(false),2500)}catch{window.location.href='mailto:enesttalay@gmail.com'}}
+return <><a className="skip" href="#main">İçeriğe geç</a><header><div className="shell nav"><a className="logo" href="#" aria-label="Enes Talay ana sayfa"><span className="copyright">©</span> Code by Enes</a><button className="menu" aria-expanded={menu} aria-controls="navigation" onClick={()=>setMenu(!menu)}>{menu?'Kapat':'Menü'}</button><nav id="navigation" className={menu?'open':''} aria-label="Ana menü">{[['Projeler','#projects'],['Hakkımda','#about'],['İletişim','#contact']].map(([name,href])=><a key={href} href={href} onClick={()=>{setMenu(false);setActive(href.slice(1))}} className={active===href.slice(1)?'active':''}>{name}</a>)}</nav></div></header>
+<main id="main"><section className="hero" aria-labelledby="hero-title"><img className="hero-sculpture" src="/hero-sculpture.png" alt="" fetchPriority="high"/><div className="shell hero-stage"><div className="hero-edition"><span>KİŞİSEL PORTFOLYO</span><span>YAZILIM MÜHENDİSLİĞİ</span></div><div className="hero-left"><span className="hero-symbol" aria-hidden="true">✳</span><p>Problemlerden, <br/>çalışan sistemlere.</p></div><div className="hero-right"><span className="role-line"/><p>Backend Developer <br/><span>C# & .NET</span></p></div><h1 id="hero-title">Enes Talay<span aria-hidden="true">✳</span></h1><div className="hero-bottom"><a href="#projects" className="discover">Seçili projeleri keşfet <span className="scroll-line"/></a><span>BACKEND · VERİ · YAPAY ZEKA</span><a href="/cv.pdf" download="Enes-Talay-CV.pdf">Özgeçmişi indir</a></div></div></section>
+<section className="intro shell"><div className="intro-label">MERHABA, BEN ENES.</div><div><h2>İyi fikirleri, iyi düşünülmüş <br/><span>yazılımlara dönüştürüyorum.</span></h2><div className="intro-bottom"><p>C# ve .NET ile backend uygulamaları geliştiriyor; temiz mimari, veri ve yapay zekanın kesişiminde çalışıyorum.</p><a className="round-link" href="#about">Hakkımda</a></div></div></section>
+<section className="shell section" id="projects"><div className="heading"><div><div className="eyebrow">FİKİRDEN UYGULAMAYA</div><h2>Seçili çalışmalar<span> (04)</span></h2></div><p>Her projenin arkasında bir problem, <br/>her çözümde yeni bir öğrenme.</p></div><div className="toolbar"><div className="filters" role="group" aria-label="Proje kategorisi">{['Tümü','Fullstack','Yapay zeka'].map(t=><button key={t} aria-pressed={filter===t} onClick={()=>setFilter(t)}>{t}</button>)}</div><a className="text-link" href={github} target="_blank" rel="noreferrer">GitHub’da tüm çalışmalar</a></div><div className="projects">{projects.filter(p=>filter==='Tümü'||filter===p.category).map(p=><article key={p.repo} className='project'><button className="art-button" onClick={()=>setSelected(p)} aria-label={p.title+' ayrıntılarını incele'}><Art kind={p.art}/></button><div className="project-info"><span className="category">{p.label}</span><div className="project-title"><h3>{p.title}</h3></div><p className="project-summary">{p.subtitle}</p><div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><div className="project-links"><button onClick={()=>setSelected(p)} aria-label={p.title+' ayrıntıları'}>Proje ayrıntıları</button><a href={github+'/'+p.repo} target="_blank" rel="noreferrer">Kaynak kodu</a></div></div></article>)}</div></section>
+<section id="about" className="about"><div className="shell about-grid"><div><div className="eyebrow">BİRAZ DA BEN</div><h2>Merakla başlar. <br/><span>Kodla devam eder.</span></h2><div className="about-note"><span>ODAK NOKTAM</span><p>Problemi anlamak. <br/>Doğru yapıyı kurmak. <br/>İyileştirmeye devam etmek.</p></div></div><div className="about-copy"><p className="lead">Merhaba, ben Enes. Sağlam bir uygulamanın iyi düşünülmüş bir temelle başladığına inanıyorum.</p><p>Manisa Celal Bayar Üniversitesi’nde yazılım mühendisliği öğrencisiyim. C# ve ASP.NET Core ile backend geliştiriyor; algoritma, problem çözme ve yazılım mimarisi üzerine çalışıyorum.</p><p>Projelerimde OOP, SOLID ve katmanlı mimari prensiplerini uygulamaya önem veriyorum. Python ve makine öğrenmesiyle veri odaklı fikirleri uygulamalarıma taşıyorum.</p><div className="education"><b>MCBÜ</b><div><span>2023 — 2027</span><h3>Yazılım Mühendisliği</h3><p>Manisa Celal Bayar Üniversitesi · Lisans</p></div></div><a className="text-link" href={linkedin} target="_blank" rel="noreferrer">LinkedIn profilimi incele</a></div></div></section>
+<section id="skills" className="shell section"><div className="heading"><div><div className="eyebrow">ARAÇLAR & YAKLAŞIMLAR</div><h2>Geliştirme araçlarım<span>.</span></h2></div><p>Projelerde kullandığım teknolojiler <br/>ve geliştirme yaklaşımım.</p></div><div className="skills">{[{icon:'{ }',title:'Backend & API',text:'Uygulamanın görünmeyen, ama her şeyi bir arada tutan tarafı.',tags:['C#','.NET','ASP.NET Core','REST API']},{icon:'▤',title:'Veri & Yapay Zeka',text:'Veriyi anlamlandırmak, analiz etmek ve uygulamaya taşımak.',tags:['Python','PostgreSQL','Machine Learning','NLP']},{icon:'</>',title:'Uygulama & Mimari',text:'Okunabilir, geliştirilebilir ve test edilebilir yazılımlar.',tags:['React','TypeScript','Java','OOP / SOLID','N-Tier','Git','xUnit']}].map(s=><article className="skill" key={s.title}><span className="skill-icon" aria-hidden="true">{s.icon}</span><h3>{s.title}</h3><p>{s.text}</p><div className="tags">{s.tags.map(t=><span key={t}>{t}</span>)}</div></article>)}</div></section>
+<section id="contact" className="shell contact"><div className="contact-box"><div className="eyebrow">BİRLİKTE ÜRETELİM</div><h2>Bir sonraki fikri <br/><span>birlikte geliştirelim.</span></h2><p>Bir proje, iş fırsatı veya teknoloji üzerine sohbet etmek için bana ulaşabilirsin.</p><div className="contact-actions"><a href="mailto:enesttalay@gmail.com">enesttalay@gmail.com</a><button onClick={copy} aria-label="E-posta adresini kopyala">{copied?'Kopyalandı':'Kopyala'}</button></div><span className="sr-only" role="status">{copied?'E-posta adresi kopyalandı':''}</span><div className="socials"><a href={github} target="_blank" rel="noreferrer">GitHub</a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="/cv.pdf" target="_blank" rel="noreferrer">Özgeçmiş</a></div><a className="contact-circle" href="mailto:enesttalay@gmail.com">Bir merhaba <br/>de.</a></div></section></main>
+<footer className="shell"><a className="logo" href="#"><span className="copyright">©</span> Enes Talay</a><span>© {new Date().getFullYear()} Enes Talay</span><a href="#main">Başa dön</a></footer>
+{selected&&<div className="backdrop" onClick={e=>{if(e.target===e.currentTarget)setSelected(null)}}><section id="project-dialog" className="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabIndex={-1}><button className="close" onClick={()=>setSelected(null)} aria-label="Ayrıntıları kapat">×</button><Art kind={selected.art}/><div className="dialog-content"><span className="category">{selected.label}</span><h2 id="dialog-title">{selected.title}</h2><p>{selected.description}</p><div className="tags">{selected.tags.map(t=><span key={t}>{t}</span>)}</div><a className="button primary" href={github+'/'+selected.repo} target="_blank" rel="noreferrer">Kaynak kodunu incele</a></div></section></div>}</>
+}
